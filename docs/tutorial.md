@@ -348,3 +348,13 @@ instead of SQL. PyDB shows one way to fill each gap:
   even after a delete. See [tables](concepts/tables.md).
 
 Or install PyDB and compare it with yours: `pip install fromscratch-pydb`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyDB docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyKV](https://robcox2910.github.io/pykv/tutorial/): you'll build a key-value store that writes every change to a log, so it remembers everything after a restart.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
