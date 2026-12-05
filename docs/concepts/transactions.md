@@ -35,22 +35,46 @@ guarantee:
 ## How It Works
 
 ```python
+import tempfile
+from pathlib import Path
+
+from pydb.database import Database
+from pydb.schema import Column, Schema
 from pydb.transaction import Transaction
+from pydb.types import DataType
 
-# Start a transaction -- from now on, every change notes how to undo itself.
-txn = Transaction(database)
+with tempfile.TemporaryDirectory() as tmp:
+    database = Database(Path(tmp) / "cards")
+    cards = database.create_table("cards", Schema(columns=[
+        Column("name", DataType.TEXT),
+        Column("power", DataType.INTEGER),
+    ]))
+    cards.insert({"name": "Charmander", "power": 52})
 
-# Make changes through the transaction.
-table = txn.get_table("cards")
-table.insert({"name": "Pikachu", "power": 55})
-table.delete(record_id=3)
+    # A deal we're happy with: commit it.
+    txn = Transaction(database)  # from now on, every change notes how to undo itself
+    txn.get_table("cards").insert({"name": "Pikachu", "power": 55})
+    txn.commit()                 # the changes stay
+    print([row["name"] for row in cards.select()])
 
-# Happy with the changes? Commit them.
-txn.commit()   # Changes are now permanent!
-
-# Something went wrong? Roll back.
-txn.rollback()  # Every change is undone, newest first.
+    # A deal that goes wrong: roll it back.
+    txn = Transaction(database)
+    txn.get_table("cards").insert({"name": "Squirtle", "power": 48})
+    txn.get_table("cards").delete(record_id=1)
+    txn.rollback()               # every change is undone, newest first
+    print([row["name"] for row in cards.select()])
 ```
+
+Output:
+
+```
+['Charmander', 'Pikachu']
+['Charmander', 'Pikachu']
+```
+
+The second deal added Squirtle and removed Charmander, but the rollback
+put everything back. Once a transaction is committed or rolled back it is
+finished: start a new `Transaction` for the next deal.
 
 ## Under the Hood
 

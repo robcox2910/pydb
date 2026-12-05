@@ -51,7 +51,6 @@ nav:
     - Aggregations: concepts/aggregations.md
     - Query Planner: concepts/query-planner.md
     - Constraints: concepts/constraints.md
-    - NULL: concepts/null.md
     - Subqueries: concepts/subqueries.md
     - Views: concepts/views.md
     - Transactions: concepts/transactions.md
@@ -61,6 +60,7 @@ nav:
     - MVCC: concepts/mvcc.md
   - Durable Databases:
     - Dates and Times: concepts/dates-and-times.md
+    - NULL: concepts/null.md
     - The Journal: concepts/journal.md
     - Crash Recovery: concepts/crash-recovery.md
     - Checkpoints: concepts/checkpoints.md

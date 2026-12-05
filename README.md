@@ -63,22 +63,35 @@ drive them directly to see how each idea works:
 
 ## Example
 
-```sql
+```
 pydb> CREATE TABLE cards (name TEXT NOT NULL, type TEXT, power INTEGER)
-Table 'cards' created
-
+┌───────────────────────┐
+│ result                │
+├───────────────────────┤
+│ Table 'cards' created │
+└───────────────────────┘
+1 row returned
 pydb> INSERT INTO cards VALUES ('Pikachu', 'Electric', 55)
-1 row inserted
-
+┌────────────────┐
+│ result         │
+├────────────────┤
+│ 1 row inserted │
+└────────────────┘
+1 row returned
 pydb> SELECT type, COUNT(*), AVG(power) FROM cards GROUP BY type
 ┌──────────┬──────────┬────────────┐
 │ type     │ COUNT(*) │ AVG(power) │
 ├──────────┼──────────┼────────────┤
 │ Electric │        1 │       55.0 │
 └──────────┴──────────┴────────────┘
-
+1 row returned
 pydb> EXPLAIN SELECT * FROM cards WHERE name = 'Pikachu'
-Full table scan on cards
+┌──────────────────────────┐
+│ plan                     │
+├──────────────────────────┤
+│ Full table scan on cards │
+└──────────────────────────┘
+1 row returned
 ```
 
 ## Durable databases
@@ -132,6 +145,10 @@ in the middle by keeping the commits before the damage. `save()` and
 "Durable Databases" learning path in [docs/index.md](docs/index.md).
 
 ## Quick Start
+
+These commands use [uv](https://docs.astral.sh/uv/getting-started/installation/),
+a tool that installs Python packages and runs projects. Run them inside a
+copy of this repository.
 
 ```bash
 # Install dependencies

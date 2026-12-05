@@ -26,14 +26,14 @@ The `EXPLAIN` command shows you the plan *without* running the query:
 EXPLAIN SELECT * FROM cards WHERE name = 'Pikachu'
 ```
 
-If there's an index on `name`:
+If there's an index on `name` (called `idx_name`, as made below):
 
 ```
-┌────────────────────────────────────────────┐
-│ plan                                       │
-├────────────────────────────────────────────┤
-│ Index lookup on idx_cards_name (name = ...) │
-└────────────────────────────────────────────┘
+┌───────────────────────────────────────┐
+│ plan                                  │
+├───────────────────────────────────────┤
+│ Index lookup on idx_name (name = ...) │
+└───────────────────────────────────────┘
 ```
 
 If there's no index:
@@ -46,7 +46,7 @@ If there's no index:
 └──────────────────────────┘
 ```
 
-Now kids can *see* why indexes matter!
+Now you can *see* why indexes matter!
 
 ## CREATE INDEX and DROP INDEX
 

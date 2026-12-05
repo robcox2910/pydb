@@ -123,6 +123,8 @@ database also puts a `LOCK` file in its folder, holding its process ID:
 
 ## Next Up
 
-Head to [Write-Ahead Log](wal.md) to see the small, standalone version of
-the journal idea, or [MVCC](mvcc.md) for another way to let many users
-read and write at once.
+Head to [The Outbox](outbox.md) to see a database change and a message
+saved together, all or nothing. Or look back at the
+[Write-Ahead Log](wal.md) for the small, standalone version of the journal
+idea, or [MVCC](mvcc.md) for another way to let many users read and write
+at once.

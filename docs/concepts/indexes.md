@@ -57,11 +57,11 @@ Imagine a filing cabinet where:
 
 ```
             ┌─────────┐
-            │  [Gio]  │         ← Root: "Go left for A-G, right for G-Z"
+            │  [Gio]  │         ← Root: "before Gio, go left; after Gio, go right"
             └────┬────┘
            ╱           ╲
     ┌──────────┐  ┌──────────┐
-    │ Ada, Cho │  │ Kai, Zoe │  ← Leaves: actual data lives here
+    │ Ada, Cho │  │ Kai, Zoe │  ← Leaves: the bottom drawers
     └──────────┘  └──────────┘
 ```
 
@@ -69,9 +69,12 @@ To find "Kai":
 1. Start at the root: "Kai" > "Gio" → go right.
 2. Check the right leaf: found "Kai"!
 
-That's just **2 steps** instead of scanning all 4 names. With millions of
-records, a B-Tree only needs about 3-4 steps. That's the magic of
-logarithmic search.
+That's just **2 steps** instead of checking all 5 names. (In this kind of
+B-Tree the label "Gio" is a real entry too, so a search for "Gio" stops at
+the root.) Each step down skips most of the cards that are left, so the
+number of steps grows very slowly as the table grows. Real databases put
+hundreds of keys in each node, so even millions of records need only a
+handful of steps.
 
 ## B-Tree Rules
 

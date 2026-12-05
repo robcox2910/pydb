@@ -138,5 +138,7 @@ window -- run `uv run python examples/run_dates.py`.
 
 ## Next Up
 
-Head to [The Journal](journal.md) to see how PyDB keeps every change safe
-the moment you make it.
+Head to [NULL](null.md) to meet the empty box with a question mark: a
+run that hasn't ended yet has no end time. After that,
+[The Journal](journal.md) shows how PyDB keeps every change safe the
+moment you make it.

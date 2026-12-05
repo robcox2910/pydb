@@ -5,7 +5,9 @@
 So far, we've been building queries in Python:
 
 ```python
-Query(table="cards", columns=["name"], where=Condition("power", Operator.GT, 50))
+from pydb.query import Condition, Operator, Query
+
+query = Query(table="cards", columns=["name"], where=Condition("power", Operator.GT, 50))
 ```
 
 That works, but wouldn't it be nicer to just type:
@@ -90,6 +92,8 @@ SELECT name, power FROM cards WHERE power >= 50 ORDER BY name DESC LIMIT 5
 | `OPERATOR` | =, !=, >, <, >=, <= | Comparison operators |
 | `STAR` | * | "All columns" |
 | `COMMA` | , | Separates column names |
+| `DOT` | . | Joins a table name to a column name, as in `cards.name` |
+| `LPAREN`, `RPAREN` | ( ) | Brackets, as in `COUNT(*)` |
 | `EOF` | (end) | No more input |
 
 ## What We Test
@@ -106,6 +110,6 @@ SELECT name, power FROM cards WHERE power >= 50 ORDER BY name DESC LIMIT 5
 
 ## Next Up
 
-With the SQL parser in place, we can build a **REPL** -- an interactive
-prompt where you type SQL and see results immediately. Head to
-[JOINs](joins.md) to learn how to combine data from multiple tables.
+With the SQL parser in place, we can ask questions that use more than one
+table. Head to [JOINs](joins.md) to learn how to combine data from
+multiple tables.
