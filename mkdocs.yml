@@ -36,6 +36,7 @@ plugins:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - Concepts:
     - Records: concepts/records.md
     - Schema: concepts/schema.md
