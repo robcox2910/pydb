@@ -35,13 +35,14 @@ JOIN trainers ON pokemon.trainer = trainers.name
 Result:
 
 ```
-┌────────────┬──────────┐
-│ name       │ town     │
-├────────────┼──────────┤
-│ Pikachu    │ Pallet   │
-│ Starmie    │ Cerulean │
-│ Charmander │ Pallet   │
-└────────────┴──────────┘
+┌──────────────┬───────────────┐
+│ pokemon.name │ trainers.town │
+├──────────────┼───────────────┤
+│ Pikachu      │ Pallet        │
+│ Starmie      │ Cerulean      │
+│ Charmander   │ Pallet        │
+└──────────────┴───────────────┘
+3 rows returned
 ```
 
 ## How It Works

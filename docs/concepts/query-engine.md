@@ -42,15 +42,49 @@ query = Query(
 
 ### 2. The Executor (the librarian)
 
-The executor takes a query and a database, then returns results:
+The executor takes a query and a database, then returns results. Here is
+a whole program you can run: it makes a database with three cards, then
+asks our question.
 
 ```python
-from pydb.executor import execute
+import tempfile
+from pathlib import Path
 
-results = execute(query, database)
-# [{"name": "Charmander", "power": 52},
-#  {"name": "Pikachu", "power": 55}]
+from pydb.database import Database
+from pydb.executor import execute
+from pydb.query import Condition, Operator, OrderBy, Query
+from pydb.schema import Column, Schema
+from pydb.types import DataType
+
+with tempfile.TemporaryDirectory() as tmp:
+    database = Database(Path(tmp) / "cards")
+    cards = database.create_table("cards", Schema(columns=[
+        Column("name", DataType.TEXT),
+        Column("type", DataType.TEXT),
+        Column("power", DataType.INTEGER),
+    ]))
+    cards.insert({"name": "Pikachu", "type": "Electric", "power": 55})
+    cards.insert({"name": "Charmander", "type": "Fire", "power": 52})
+    cards.insert({"name": "Squirtle", "type": "Water", "power": 48})
+
+    query = Query(
+        table="cards",
+        columns=["name", "power"],
+        where=Condition("power", Operator.GT, 50),
+        order_by=OrderBy("name"),
+        limit=3,
+    )
+    print(execute(query, database))
 ```
+
+Output:
+
+```
+[{'name': 'Charmander', 'power': 52}, {'name': 'Pikachu', 'power': 55}]
+```
+
+Squirtle is left out (48 is not more than 50), and the other two come
+back sorted by name.
 
 ## Conditions (the WHERE clause)
 

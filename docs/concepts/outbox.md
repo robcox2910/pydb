@@ -56,20 +56,57 @@ Because computers can crash at any moment:
 
 ## The Outbox in PyDB
 
+`pydb.outbox` is a teaching module you drive yourself. `Outbox(db)` adds
+an `outbox` table to your database. `execute()` runs your SQL and saves
+the message in one transaction. `relay()` later hands each unsent message
+to a function you give it (in a real system, one that puts the message on
+a queue such as [PyMQ](https://robcox2910.github.io/pymq/)) and marks it
+as sent.
+
 ```python
+import tempfile
+from pathlib import Path
+
+from pydb.database import Database
+from pydb.executor import execute
 from pydb.outbox import Outbox
+from pydb.sql_parser import parse_sql
 
-outbox = Outbox(database)
+with tempfile.TemporaryDirectory() as tmp:
+    db = Database(Path(tmp) / "shop")
+    execute(parse_sql("CREATE TABLE accounts (name TEXT, balance INTEGER)"), db)
+    execute(parse_sql("INSERT INTO accounts VALUES ('Alice', 50)"), db)
 
-# Everything in one transaction -- all or nothing
-outbox.execute(
-    sql="UPDATE accounts SET balance = balance - 10 WHERE name = 'Alice'",
-    message={"queue": "receipts", "body": "Alice paid $10"},
-)
+    outbox = Outbox(db)
 
-# Later, relay unsent messages to PyMQ
-outbox.relay(message_queue)
+    # The update and the message are saved together: all or nothing.
+    outbox.execute(
+        sql="UPDATE accounts SET balance = 40 WHERE name = 'Alice'",
+        message={"queue": "receipts", "body": "Alice paid 10 pounds"},
+    )
+
+    # Later, the relay hands each unsent message to a "send" function.
+    def send(queue: str, body: str) -> None:
+        print(f"sent to {queue}: {body}")
+
+    print("relayed:", outbox.relay(send))
+    print("relayed again:", outbox.relay(send))  # nothing left to send
 ```
+
+Output:
+
+```
+sent to receipts: Alice paid 10 pounds
+relayed: 1
+relayed again: 0
+```
+
+The second relay sends nothing, because the message is already marked as
+sent. If the send function raises an error, that message stays unsent and
+the next relay tries it again.
+
+(PyDB's SQL can't do sums inside `SET` yet, so the example writes the new
+balance, 40, instead of `balance - 10`.)
 
 ## What We Test
 
@@ -82,6 +119,6 @@ outbox.relay(message_queue)
 
 ## Next Up
 
-This pattern is used by every serious application that needs to
-coordinate between a database and a message queue -- from online
-stores to banking systems to social media platforms.
+You'll find this pattern in many apps that need a database and a
+message queue to agree with each other. To see the queue side, visit the
+[PyMQ docs](https://robcox2910.github.io/pymq/).

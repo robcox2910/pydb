@@ -32,6 +32,46 @@ A row is **visible** at version V if:
 - `created_at <= V` (the row existed when you started), AND
 - `deleted_at is None` or `deleted_at > V` (it hadn't been deleted yet)
 
+## Try It
+
+`pydb.mvcc` is a small teaching module that works on its own, apart from
+the `Database`. Each call to `begin_version()` starts a new version
+number, and `read(version)` shows what a reader at that version can see.
+
+```python
+from pydb.mvcc import MVCCStore
+
+store = MVCCStore()
+
+v1 = store.begin_version()                       # version 1
+pikachu = store.insert({"name": "Pikachu"}, version=v1)
+
+v2 = store.begin_version()                       # version 2
+store.insert({"name": "Eevee"}, version=v2)
+
+v3 = store.begin_version()                       # version 3
+store.delete(pikachu, version=v3)
+
+for version in (1, 2, 3):
+    names = [row.data["name"] for row in store.read(version)]
+    print(f"reading at version {version}: {names}")
+
+# Nobody is reading before version 3 any more, so Pikachu's old row can go.
+print("vacuumed:", store.vacuum(oldest_active_version=3))
+```
+
+Output:
+
+```
+reading at version 1: ['Pikachu']
+reading at version 2: ['Pikachu', 'Eevee']
+reading at version 3: ['Eevee']
+vacuumed: 1
+```
+
+A reader at version 2 still sees Pikachu, even though Pikachu was deleted
+later, at version 3.
+
 ## Vacuum: Cleaning Up Old Versions
 
 Over time, deleted rows pile up. **Vacuum** removes old versions that
@@ -40,7 +80,7 @@ everyone has finished looking at the binder.
 
 ```python
 store.vacuum(oldest_active_version=5)
-# Removes rows deleted before version 5
+# Removes rows deleted at or before version 5, and says how many went
 ```
 
 ## What We Test
@@ -54,10 +94,11 @@ store.vacuum(oldest_active_version=5)
 
 ## What's Next?
 
-You've completed the PyDB learning path! You've built a complete
-relational database engine from scratch -- tables, schemas, indexes,
-SQL parsing, joins, aggregations, transactions, and more. That's an
-incredible achievement.
+You've reached the end of the main PyDB concepts: tables, schemas,
+indexes, SQL parsing, joins, aggregations, transactions, and more.
 
-Head to [PyStack](https://github.com/robcox2910/pystack) to see how
+Next, the Durable Databases path shows how PyDB keeps your data safe when
+the power goes out. It starts with [Dates and Times](dates-and-times.md).
+
+You can also head to [PyStack](https://robcox2910.github.io/pystack/) to see how
 PyDB connects with PyOS and Pebble in one unified platform.

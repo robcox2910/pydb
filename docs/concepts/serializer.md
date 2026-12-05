@@ -31,10 +31,15 @@ us *see* what's happening at every step.
 
 ## What Gets Serialized?
 
-We need to save two things for each table:
+We need to save these things for each table:
 
 1. **The schema** -- the column names and their types (the card template).
-2. **The records** -- the actual data rows (the cards themselves).
+2. **The next ID** -- the number the next new record will get.
+3. **The indexes** -- the name and column of each [index](indexes.md), so
+   they can be rebuilt when the table is loaded.
+4. **The records** -- the actual data rows (the cards themselves).
+
+Here is a real table with two cards and no indexes, written out as JSON:
 
 ```json
 {
@@ -46,6 +51,7 @@ We need to save two things for each table:
         ]
     },
     "next_id": 3,
+    "indexes": [],
     "records": [
         {"record_id": 1, "data": {"name": "Pikachu", "power": 55}},
         {"record_id": 2, "data": {"name": "Charmander", "power": 52}}

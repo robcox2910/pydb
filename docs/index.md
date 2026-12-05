@@ -23,8 +23,8 @@ tidy so you can find, add, change, and remove information quickly and reliably.
 
 ## Why Build One from Scratch?
 
-Every app you use -- from Instagram to Minecraft servers -- has a database
-hiding underneath. By building one yourself, you'll learn:
+Most apps you use, from your phone's contacts to online games, have a
+database hiding underneath. By building one yourself, you'll learn:
 
 - **How data is stored** -- from Python dicts in memory to bytes on disk.
 - **How queries work** -- how a computer finds the needle in the haystack.
@@ -57,7 +57,7 @@ starting with the simplest possible thing: a **record**.
 | **Query Engine** | Asking the librarian | Understands requests like "find all rare cards" |
 | **SQL Parser** | Translating English to librarian-speak | Turns SQL text into instructions the engine understands |
 | **Transactions** | The "no take-backs" rule | Groups of changes that either all happen or none do |
-| **Outbox** | All-or-nothing shopping | Atomic DB + MQ operations |
+| **Outbox** | All-or-nothing shopping | Saves a change and a message to send, together or not at all |
 | **Dates and Times** | Calendars and one shared clock | `DATE` and `TIMESTAMP` columns, stored in UTC |
 | **NULL** | An empty box with a question mark | A value that is unknown -- not zero, not blank |
 | **Journal** | A diary you write in *before* you act | Makes every commit survive a crash |
@@ -102,7 +102,10 @@ can trust. Read the pages in order:
 7. [Locks and Threads](concepts/locks-and-threads.md) -- one pen, many
    writers, taking turns.
 
-Then try the examples:
+Then try the examples. They live in the project's code, so you need your
+own copy from [GitHub](https://github.com/robcox2910/pydb) and
+[uv](https://docs.astral.sh/uv/getting-started/installation/) (a tool that
+installs and runs Python projects). Run them from the project folder:
 
 ```bash
 uv run python examples/crash_and_recover.py   # pull the plug, then recover

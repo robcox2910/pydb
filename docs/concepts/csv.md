@@ -20,32 +20,60 @@ Squirtle,Water,48
 Almost every tool can read and write CSV -- Excel, Google Sheets,
 Python, and now PyDB.
 
-## Exporting: Database → Spreadsheet
+## Exporting and Importing
+
+`export_table` writes a table out to a CSV file, and `import_csv` reads a
+CSV file into a table. Both tell you how many rows they handled.
 
 ```python
-from pydb.csv_io import export_table
+import tempfile
+from pathlib import Path
 
-table = db.get_table("cards")
-export_table(table, "cards.csv")
-# Creates a CSV file with headers and all rows
+from pydb.csv_io import export_table, import_csv
+from pydb.schema import Column, Schema
+from pydb.table import Table
+from pydb.types import DataType
+
+schema = Schema(columns=[
+    Column("name", DataType.TEXT),
+    Column("type", DataType.TEXT),
+    Column("power", DataType.INTEGER),
+])
+cards = Table(name="cards", schema=schema)
+cards.insert({"name": "Pikachu", "type": "Electric", "power": 55})
+cards.insert({"name": "Charmander", "type": "Fire", "power": 52})
+
+with tempfile.TemporaryDirectory() as tmp:
+    path = Path(tmp) / "cards.csv"
+    print("exported:", export_table(cards, path))
+    print(path.read_text())
+
+    # Read the file into a brand-new, empty table.
+    copy = Table(name="copy", schema=schema)
+    print("imported:", import_csv(copy, path))
+    print([row["power"] for row in copy.select()])
+```
+
+Output:
+
+```
+exported: 2
+"name","type","power"
+"Pikachu","Electric","55"
+"Charmander","Fire","52"
+
+imported: 2
+[55, 52]
 ```
 
 The first line of the file is the **header** (column names), and each
 line after that is one record from the table.
 
-## Importing: Spreadsheet → Database
-
-```python
-from pydb.csv_io import import_csv
-
-table = db.get_table("cards")
-import_csv(table, "new_cards.csv")
-# Adds all rows from the CSV into the table
-```
-
-The CSV header must match the table's column names. Values are
-automatically converted to the right type -- "55" becomes the integer
-`55`, "true" becomes the boolean `True`.
+The CSV header uses the table's column names. A header column the table
+doesn't have is skipped. Values are automatically converted to the right
+type -- "55" becomes the integer `55`. In a BOOLEAN column, "true", "1"
+or "yes" (in any mix of capitals) becomes `True`, and any other text
+becomes `False`.
 
 ## Empty Fields and NULL
 

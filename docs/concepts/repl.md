@@ -8,15 +8,14 @@ the Python `>>>` prompt, but for SQL.
 
 ```
 pydb> SELECT * FROM cards
-┌────┬────────────┬──────────┬───────┐
-│ id │ name       │ type     │ power │
-├────┼────────────┼──────────┼───────┤
-│  1 │ Pikachu    │ Electric │    55 │
-│  2 │ Charmander │ Fire     │    52 │
-│  3 │ Squirtle   │ Water    │    48 │
-└────┴────────────┴──────────┴───────┘
+┌────────────┬──────────┬───────┐
+│ name       │ type     │ power │
+├────────────┼──────────┼───────┤
+│ Pikachu    │ Electric │    55 │
+│ Charmander │ Fire     │    52 │
+│ Squirtle   │ Water    │    48 │
+└────────────┴──────────┴───────┘
 3 rows returned
-
 pydb> SELECT name FROM cards WHERE power > 50 ORDER BY name
 ┌────────────┐
 │ name       │
@@ -25,20 +24,25 @@ pydb> SELECT name FROM cards WHERE power > 50 ORDER BY name
 │ Pikachu    │
 └────────────┘
 2 rows returned
-
 pydb> .quit
-Goodbye!
+All tables saved. Goodbye!
 ```
 
 ## How to Use It
 
 ```bash
-# Start the REPL with a database directory
+# Start the REPL with a database folder called my_database
 pydb my_database
 
-# Or just start with an in-memory database
+# With no name, it uses a folder called pydb_data
 pydb
 ```
+
+If you installed PyDB with `pip install fromscratch-pydb`, the `pydb`
+command is ready to use. Working in a copy of the project with
+[uv](https://docs.astral.sh/uv/getting-started/installation/), type
+`uv run pydb` instead. Either way, the tables are loaded from the folder
+when the REPL starts and saved back to it when you leave.
 
 ## Special Commands
 
@@ -76,6 +80,5 @@ parser, the query executor, the database, and the storage engine.
 
 ## Next Up
 
-The REPL is the front door to your database. Now explore more advanced
-features like [Transactions](transactions.md) for the "no take-backs"
-rule.
+The REPL is the front door to your database. Next, head to
+[CSV Import/Export](csv.md) to swap data with spreadsheets.

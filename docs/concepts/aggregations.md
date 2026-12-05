@@ -9,6 +9,9 @@ strongest card in each group.
 
 That's exactly what **aggregations** do in a database.
 
+Say the `cards` table holds four cards: Pikachu (Electric, power 55),
+Raichu (Electric, 60), Charmander (Fire, 52) and Squirtle (Water, 48).
+
 ```sql
 SELECT type, COUNT(*), SUM(power), MAX(power)
 FROM cards
@@ -19,10 +22,11 @@ GROUP BY type
 ┌──────────┬──────────┬────────────┬────────────┐
 │ type     │ COUNT(*) │ SUM(power) │ MAX(power) │
 ├──────────┼──────────┼────────────┼────────────┤
-│ Electric │        2 │        110 │         60 │
+│ Electric │        2 │        115 │         60 │
 │ Fire     │        1 │         52 │         52 │
 │ Water    │        1 │         48 │         48 │
 └──────────┴──────────┴────────────┴────────────┘
+3 rows returned
 ```
 
 ## The Five Aggregate Functions

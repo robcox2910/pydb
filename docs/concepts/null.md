@@ -38,9 +38,25 @@ UPDATE runs SET code = NULL                     -- ...or empty it again
 In Python, NULL is `None`:
 
 ```python
-runs = db.get_table("runs")
-runs.insert({"name": "lint"})        # code and ended are None
-runs.get(3)["code"]                  # None
+import tempfile
+from pathlib import Path
+
+from pydb.database import Database
+from pydb.executor import execute
+from pydb.sql_parser import parse_sql
+
+with tempfile.TemporaryDirectory() as tmp:
+    db = Database(Path(tmp) / "jobs")
+    execute(parse_sql("CREATE TABLE runs (name TEXT NOT NULL, code INTEGER, ended TIMESTAMP)"), db)
+    runs = db.get_table("runs")
+    row = runs.insert({"name": "lint"})  # code and ended are left out
+    print(row["code"], row["ended"])
+```
+
+Output:
+
+```
+None None
 ```
 
 `None` fits a column of any type -- TEXT, INTEGER, DATE and the rest --
@@ -200,3 +216,5 @@ so a UNIQUE column may hold as many NULLs as you like.
 
 Now that a column can say "I don't know", see how it changes the rules
 in [Constraints](constraints.md) and [Aggregations](aggregations.md).
+
+On the Durable Databases path, head to [The Journal](journal.md) next.
