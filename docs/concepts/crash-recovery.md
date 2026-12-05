@@ -1,3 +1,8 @@
+---
+title: "Crash recovery: replaying the journal"
+description: "How PyDB recovers after a crash by reading its journal back, keeping every committed change and dropping half-finished ones."
+---
+
 # Crash Recovery
 
 ## Waking Up and Reading Yesterday's Diary
@@ -174,6 +179,6 @@ but nothing is recorded and `save()` never writes it.)
 - A damaged middle line raises `JournalCorruptError`; `repair=True` keeps
   the commits before it.
 
-## Next Up
+## What's Next
 
 Head to [Checkpoints](checkpoints.md) to see how the diary stays short.

@@ -1,3 +1,8 @@
+---
+title: "Property testing a database with Hypothesis"
+description: "How PyDB uses property-based tests to check that a table saved to its file comes back exactly as it went in."
+---
+
 # Property Testing (Every Card Comes Back)
 
 ## The Mystery Shopper

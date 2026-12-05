@@ -1,3 +1,8 @@
+---
+title: "Serialising a database table to JSON"
+description: "How PyDB turns tables and records into JSON text and back again, so they can be saved to disk."
+---
+
 # Serializer
 
 ## Writing Cards in Secret Code
@@ -9,7 +14,7 @@ way your friend can read and recreate them on their end.
 That's what a **serializer** does. It takes a Python object (like a `Record` or
 a `Schema`) and converts it into a string of text (JSON) that can be saved to a
 file or sent over a network. The reverse process -- turning that text back into
-a Python object -- is called **deserialization**.
+a Python object -- is called **deserialisation**.
 
 ```
 Python object  →  serialize  →  JSON text  →  save to file
@@ -29,7 +34,7 @@ perfect for learning because:
 Real production databases use compact binary formats for speed, but JSON lets
 us *see* what's happening at every step.
 
-## What Gets Serialized?
+## What Gets Serialised?
 
 We need to save these things for each table:
 
@@ -61,13 +66,13 @@ Here is a real table with two cards and no indexes, written out as JSON:
 
 ## What We Test
 
-- A schema round-trips through serialize/deserialize without losing information.
+- A schema round-trips through serialising and deserialising without losing information.
 - A record round-trips correctly.
 - A full table (schema + records + next ID) round-trips correctly.
 - Invalid JSON raises a clear error.
 - JSON with missing fields raises a clear error.
 
-## Next Up
+## What's Next
 
 Now that we can convert tables to text, we need somewhere to **put** that text.
 Head to [Storage Engine](storage-engine.md) to learn how we save and load

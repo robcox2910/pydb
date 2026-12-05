@@ -1,3 +1,8 @@
+---
+title: "Tables: holding rows that share a schema"
+description: "How a database table stores many records that follow one schema, with insert, select, update and delete, explained with a card binder."
+---
+
 # Tables
 
 ## The Card Binder
@@ -53,10 +58,16 @@ pikachu = table.get(1)
 updated = table.update(record_id=1, values={"power": 60})
 # update() hands back a *new* Record: one you fetched earlier keeps its
 # old values, like a photo of the card taken before the change.
-print(pikachu["power"], updated["power"])  # 55 60
+print(pikachu["power"], updated["power"])
 
 # Delete -- remove a record
 table.delete(record_id=2)
+```
+
+Output:
+
+```
+55 60
 ```
 
 ## How IDs Work
@@ -79,7 +90,7 @@ book is lost, its number is retired.
 - Deleting removes a record.
 - Inserting invalid data (wrong types) raises a SchemaError.
 
-## Next Up
+## What's Next
 
 Right now our table lives only in memory -- if you close Python, your data
 vanishes like a sandcastle at high tide. Next we'll build a

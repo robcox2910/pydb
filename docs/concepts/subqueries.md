@@ -1,3 +1,8 @@
+---
+title: "SQL subqueries: a question inside a question"
+description: "How a subquery runs one SELECT inside another, for IN lists and comparisons, with working Python code."
+---
+
 # Subqueries
 
 ## A Question Inside a Question
@@ -55,7 +60,7 @@ Then, show me the details for those trainers."
 - Nested subqueries work (a subquery inside a subquery).
 - Subqueries with WHERE clauses filter correctly.
 
-## Next Up
+## What's Next
 
 Head to [Views](views.md) to learn about saved queries that act like
 virtual tables.

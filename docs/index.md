@@ -5,6 +5,82 @@ description: "A relational database built from scratch in Python: SQL parsing, t
 
 # PyDB: Build your own SQL database in Python
 
+Think of a binder of trading cards: every card follows the same template,
+and you can flip through to find the ones you want. PyDB is a small
+relational database that keeps data the same way, as rows in tables, and
+lets you ask for it in SQL, the language almost every database speaks.
+
+## What You'll Learn
+
+- How data is stored, from Python dictionaries in memory to files on disk
+- How queries work: how the database finds the rows you asked for, and how
+  an index makes that fast
+- How SQL text is turned into instructions the database can carry out
+- How transactions keep a group of changes all-or-nothing
+- How a journal keeps your data safe when the power goes out mid-write
+
+## Where to Start
+
+1. Build one yourself first: the [step-by-step tutorial](tutorial.md) has
+   you write a tiny table with a WHERE filter and an index, in about 75
+   lines of plain Python.
+2. Then read [Records](concepts/records.md), the first concept page, to see
+   how PyDB does it.
+3. Follow the menu in order. Each page ends with a "What's Next" link to
+   the next one.
+
+## Install
+
+You need Python 3.14 or newer. Install PyDB with pip, Python's package
+installer:
+
+```bash
+pip install fromscratch-pydb
+```
+
+Then start the PyDB prompt (a [REPL](concepts/repl.md)) with a folder
+name, and type some SQL:
+
+```bash
+pydb my_database
+```
+
+```
+Welcome to PyDB! Type .help for help, .quit to exit.
+
+pydb> CREATE TABLE cards (name TEXT, power INTEGER)
+┌───────────────────────┐
+│ result                │
+├───────────────────────┤
+│ Table 'cards' created │
+└───────────────────────┘
+1 row returned
+pydb> INSERT INTO cards (name, power) VALUES ('Pikachu', 55)
+┌────────────────┐
+│ result         │
+├────────────────┤
+│ 1 row inserted │
+└────────────────┘
+1 row returned
+pydb> SELECT name FROM cards WHERE power > 50
+┌─────────┐
+│ name    │
+├─────────┤
+│ Pikachu │
+└─────────┘
+1 row returned
+pydb> .quit
+All tables saved. Goodbye!
+```
+
+Your table is saved in the `my_database` folder, ready for next time.
+
+Or get the whole series at once with `pip install fromscratch-pystack`. To
+read the code or run the tests, clone it from
+[GitHub](https://github.com/robcox2910/pydb) and install
+[uv](https://docs.astral.sh/uv/getting-started/installation/), a tool that
+installs and runs Python projects.
+
 ## What Is a Database?
 
 Imagine you have a **notebook full of trading cards**. Each page lists one card:
@@ -20,16 +96,6 @@ But wait -- couldn't you keep all that in a plain text file? Sure, the same way
 you *could* pile every book you own on the floor. You'd eventually find the one
 you want, but it would take ages. A database is the bookshelf: it keeps things
 tidy so you can find, add, change, and remove information quickly and reliably.
-
-## Why Build One from Scratch?
-
-Most apps you use, from your phone's contacts to online games, have a
-database hiding underneath. By building one yourself, you'll learn:
-
-- **How data is stored** -- from Python dicts in memory to bytes on disk.
-- **How queries work** -- how a computer finds the needle in the haystack.
-- **How data stays safe** -- what happens when the power goes out mid-write.
-- **How SQL works** -- the language almost every database speaks.
 
 ## The Big Picture
 
@@ -48,37 +114,21 @@ starting with the simplest possible thing: a **record**.
 
 | Concept | Real-World Analogy | What It Does |
 |---------|-------------------|--------------|
-| **Record** | One trading card | A single row of data |
-| **Schema** | The card template | Defines what columns exist and their types |
-| **Table** | A binder of cards | Holds many records, all following the same schema |
-| **Data Types** | "name is text, count is a number" | Rules about what kind of value each column holds |
-| **Storage Engine** | Writing the binder to a notebook | Saves tables to disk so they survive a restart |
-| **Index** | The card catalog at a library | Makes finding specific records lightning-fast |
-| **Query Engine** | Asking the librarian | Understands requests like "find all rare cards" |
-| **SQL Parser** | Translating English to librarian-speak | Turns SQL text into instructions the engine understands |
-| **Transactions** | The "no take-backs" rule | Groups of changes that either all happen or none do |
-| **Outbox** | All-or-nothing shopping | Saves a change and a message to send, together or not at all |
-| **Dates and Times** | Calendars and one shared clock | `DATE` and `TIMESTAMP` columns, stored in UTC |
-| **NULL** | An empty box with a question mark | A value that is unknown -- not zero, not blank |
-| **Journal** | A diary you write in *before* you act | Makes every commit survive a crash |
-| **Checkpoint** | Tidying the diary into a photo album | Keeps the journal short |
-| **Lock** | One pen, many writers | Lets threads and programs take turns safely |
-
-## Install
-
-```bash
-pip install fromscratch-pydb
-```
-
-Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pydb).
-
-## Let's Start!
-
-Want to build one yourself first? The
-[step-by-step tutorial](tutorial.md) has you write a tiny table with a
-WHERE filter and an index, in about 75 lines of plain Python.
-
-Or head to [Records](concepts/records.md) to build our first piece.
+| [**Record**](concepts/records.md) | One trading card | A single row of data |
+| [**Schema**](concepts/schema.md) | The card template | Defines what columns exist and their types |
+| [**Table**](concepts/tables.md) | A binder of cards | Holds many records, all following the same schema |
+| [**Data Types**](concepts/schema.md) | "name is text, count is a number" | Rules about what kind of value each column holds |
+| [**Storage Engine**](concepts/storage-engine.md) | Writing the binder to a notebook | Saves tables to disk so they survive a restart |
+| [**Index**](concepts/indexes.md) | The card catalog at a library | Makes finding specific records lightning-fast |
+| [**Query Engine**](concepts/query-engine.md) | Asking the librarian | Understands requests like "find all rare cards" |
+| [**SQL Parser**](concepts/sql-parser.md) | Translating English to librarian-speak | Turns SQL text into instructions the engine understands |
+| [**Transactions**](concepts/transactions.md) | The "no take-backs" rule | Groups of changes that either all happen or none do |
+| [**Outbox**](concepts/outbox.md) | All-or-nothing shopping | Saves a change and a message to send, together or not at all |
+| [**Dates and Times**](concepts/dates-and-times.md) | Calendars and one shared clock | `DATE` and `TIMESTAMP` columns, stored in UTC |
+| [**NULL**](concepts/null.md) | An empty box with a question mark | A value that is unknown -- not zero, not blank |
+| [**Journal**](concepts/journal.md) | A diary you write in *before* you act | Makes every commit survive a crash |
+| [**Checkpoint**](concepts/checkpoints.md) | Tidying the diary into a photo album | Keeps the journal short |
+| [**Lock**](concepts/locks-and-threads.md) | One pen, many writers | Lets threads and programs take turns safely |
 
 ## Learning Path: Durable Databases
 
@@ -101,6 +151,8 @@ can trust. Read the pages in order:
    the checksum that spots it.
 7. [Locks and Threads](concepts/locks-and-threads.md) -- one pen, many
    writers, taking turns.
+8. [The Outbox](concepts/outbox.md) -- all-or-nothing shopping: saving a
+   change and a message to send, together or not at all.
 
 Then try the examples. They live in the project's code, so you need your
 own copy from [GitHub](https://github.com/robcox2910/pydb) and
@@ -111,3 +163,5 @@ installs and runs Python projects). Run them from the project folder:
 uv run python examples/crash_and_recover.py   # pull the plug, then recover
 uv run python examples/run_dates.py           # DATE and TIMESTAMP queries
 ```
+
+This project is part of the [From scratch in Python](https://robcox2910.github.io/) series.

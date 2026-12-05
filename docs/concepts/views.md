@@ -1,3 +1,8 @@
+---
+title: "SQL views: saved queries that act like tables"
+description: "How a view saves a SELECT under a name so you can query it like a table, explained with a label on a binder."
+---
+
 # Views
 
 ## A Label on the Binder
@@ -42,7 +47,7 @@ query every time.
 - Dropping a view makes it no longer queryable.
 - Creating a duplicate view raises an error.
 
-## Next Up
+## What's Next
 
 Head to [Transactions](transactions.md) to learn about the "no
 take-backs" rule that keeps your data safe.

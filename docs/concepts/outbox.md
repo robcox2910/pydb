@@ -1,3 +1,8 @@
+---
+title: "The outbox pattern: a change and a message together"
+description: "How the outbox pattern saves a database change and a message to send in one transaction, so neither happens without the other."
+---
+
 # The Outbox Pattern
 
 ## All-or-Nothing Shopping
@@ -117,8 +122,13 @@ balance, 40, instead of `balance - 10`.)
 - Sent messages are marked so they aren't sent twice.
 - The relay is safe to run multiple times (idempotent).
 
-## Next Up
+## What's Next
 
 You'll find this pattern in many apps that need a database and a
 message queue to agree with each other. To see the queue side, visit the
 [PyMQ docs](https://robcox2910.github.io/pymq/).
+
+That's the last concept page. Go back to the [home page](../index.md) for
+the full list, or try the [tutorial](../tutorial.md) if you haven't built
+your own tiny table yet. To see how PyDB is tested, read
+[Property Testing](../property-testing.md).

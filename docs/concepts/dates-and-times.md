@@ -1,3 +1,8 @@
+---
+title: "DATE and TIMESTAMP columns, stored in UTC"
+description: "How PyDB stores dates and timestamps, why every timestamp is kept in UTC, and how to query them by range."
+---
+
 # Dates and Times
 
 ## Calendars and Clocks
@@ -136,7 +141,7 @@ window -- run `uv run python examples/run_dates.py`.
 - Comparing a date column with a plain string is an error.
 - Indexes on date columns find the right rows.
 
-## Next Up
+## What's Next
 
 Head to [NULL](null.md) to meet the empty box with a question mark: a
 run that hasn't ended yet has no end time. After that,

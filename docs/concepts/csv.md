@@ -1,3 +1,8 @@
+---
+title: "CSV import and export for a database"
+description: "How PyDB exports a table to a CSV file and imports one back, with NULL, empty text and true/false values handled carefully."
+---
+
 # CSV Import & Export
 
 ## Trading Cards with the Outside World
@@ -164,6 +169,6 @@ CSV readers skip -- so `export_table` raises a `CSVError` instead.
 - NULL is exported as a bare empty field and `""` as a quoted one, and
   both come back exactly -- even several NULLs in a UNIQUE TEXT column.
 
-## Next Up
+## What's Next
 
 Head to [Write-Ahead Log](wal.md) to learn how databases survive crashes.

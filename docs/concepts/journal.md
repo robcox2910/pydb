@@ -1,3 +1,8 @@
+---
+title: "The journal: making every commit survive a crash"
+description: "How a journalled PyDB database writes every commit to a diary file before changing anything, and fsyncs it to disk."
+---
+
 # The Journal
 
 ## The Diary You Write In *Before* You Do Something
@@ -138,10 +143,10 @@ journalled or not:
 - `journal=False` databases behave as before, apart from the changes
   listed above.
 
-## Next Up
-
-Head to [Crash Recovery](crash-recovery.md) to see the diary save the day.
-
-## See also
+## See Also
 
 - [PyStack](https://robcox2910.github.io/pystack/) -- the `dbcrash` demo pulls the plug on this very diary-keeping database and shows the finished work surviving.
+
+## What's Next
+
+Head to [Crash Recovery](crash-recovery.md) to see the diary save the day.

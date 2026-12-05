@@ -1,3 +1,8 @@
+---
+title: "How a SQL parser works: tokens to queries"
+description: "How a SQL parser splits SQL text into tokens and turns them into query objects the database can run."
+---
+
 # SQL Parser
 
 ## Translating English to Librarian-Speak
@@ -98,7 +103,7 @@ SELECT name, power FROM cards WHERE power >= 50 ORDER BY name DESC LIMIT 5
 
 ## What We Test
 
-- Tokenizing breaks SQL into the correct token types.
+- Tokenising breaks SQL into the correct token types.
 - Keywords are case-insensitive (SELECT = select = SeLeCt).
 - String literals with single quotes are parsed correctly.
 - The parser produces correct Query objects for simple SELECTs.
@@ -108,7 +113,7 @@ SELECT name, power FROM cards WHERE power >= 50 ORDER BY name DESC LIMIT 5
 - LIMIT produces the correct cap.
 - Invalid SQL raises clear error messages.
 
-## Next Up
+## What's Next
 
 With the SQL parser in place, we can ask questions that use more than one
 table. Head to [JOINs](joins.md) to learn how to combine data from

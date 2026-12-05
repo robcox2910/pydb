@@ -1,3 +1,8 @@
+---
+title: "Locks and threads: sharing one database safely"
+description: "How PyDB lets threads take turns with a lock, and stops a second program opening the same database folder."
+---
+
 # Locks and Threads
 
 ## One Pen, Many Writers, Taking Turns
@@ -121,7 +126,7 @@ database also puts a `LOCK` file in its folder, holding its process ID:
   `LOCK` from a dead process is taken over; `close()` removes `LOCK`.
 - `update()` hands back a new record and earlier ones keep their values.
 
-## Next Up
+## What's Next
 
 Head to [The Outbox](outbox.md) to see a database change and a message
 saved together, all or nothing. Or look back at the

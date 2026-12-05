@@ -1,3 +1,8 @@
+---
+title: "The PyDB REPL: a prompt for typing SQL"
+description: "How the pydb command gives you an interactive prompt (a REPL) for typing SQL, with dot commands and tables saved to a folder."
+---
+
 # REPL
 
 ## Your Own Database Prompt
@@ -78,7 +83,7 @@ The REPL is just a loop:
 That's it! The REPL ties together everything we've built: the SQL
 parser, the query executor, the database, and the storage engine.
 
-## Next Up
+## What's Next
 
 The REPL is the front door to your database. Next, head to
 [CSV Import/Export](csv.md) to swap data with spreadsheets.

@@ -88,7 +88,7 @@ A B-Tree of **order** *m* follows these rules:
 6. Every node except the top one keeps **at least half** its drawer space
    in use -- that's what stops the cabinet from going lopsided.
 
-### Taking cards out
+### Taking Cards Out
 
 Deleting is the trickiest part, because pulling a card can leave a drawer
 too empty (breaking rule 6):
@@ -155,7 +155,7 @@ and the planner never uses an index for `col = NULL`.
 - Record IDs that share a key are listed in ascending order.
 - The tree stays balanced after many inserts and deletes.
 
-## Next Up
+## What's Next
 
 Now that we can find records fast, we need a way to *ask* for them in
 plain English (well, plain SQL). Head to the

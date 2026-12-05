@@ -1,3 +1,8 @@
+---
+title: "MVCC: multi-version concurrency control explained"
+description: "How MVCC keeps timestamped versions of each row so readers and writers don't block each other, with working Python code."
+---
+
 # MVCC (Multi-Version Concurrency Control)
 
 ## Timestamped Cards
@@ -92,7 +97,7 @@ store.vacuum(oldest_active_version=5)
 - Vacuum removes old deleted rows.
 - Vacuum preserves rows still visible to active readers.
 
-## What's Next?
+## What's Next
 
 You've reached the end of the main PyDB concepts: tables, schemas,
 indexes, SQL parsing, joins, aggregations, transactions, and more.
