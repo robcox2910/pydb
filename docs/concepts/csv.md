@@ -71,9 +71,58 @@ line after that is one record from the table.
 
 The CSV header uses the table's column names. A header column the table
 doesn't have is skipped. Values are automatically converted to the right
-type -- "55" becomes the integer `55`. In a BOOLEAN column, "true", "1"
-or "yes" (in any mix of capitals) becomes `True`, and any other text
-becomes `False`.
+type -- "55" becomes the integer `55`.
+
+## True or False?
+
+A BOOLEAN column holds yes-or-no answers, and people write those in
+different ways. PyDB accepts these spellings, in any mix of capitals:
+
+| Means `True` | Means `False` |
+|--------------|---------------|
+| `true`       | `false`       |
+| `1`          | `0`           |
+| `yes`        | `no`          |
+
+Anything else is a mistake, so PyDB stops with a `CSVError` that names
+the row and the column. A typo like `ture` would otherwise slip in as the
+wrong answer without anyone noticing.
+
+```python
+import tempfile
+from pathlib import Path
+
+from pydb.csv_io import CSVError, import_csv
+from pydb.schema import Column, Schema
+from pydb.table import Table
+from pydb.types import DataType
+
+schema = Schema(columns=[
+    Column("name", DataType.TEXT),
+    Column("shiny", DataType.BOOLEAN),
+])
+
+with tempfile.TemporaryDirectory() as tmp:
+    good = Path(tmp) / "good.csv"
+    good.write_text("name,shiny\nPikachu,Yes\nEevee,0\n", encoding="utf-8")
+    cards = Table(name="cards", schema=schema)
+    import_csv(cards, good)
+    print([(row["name"], row["shiny"]) for row in cards.select()])
+
+    typo = Path(tmp) / "typo.csv"
+    typo.write_text("name,shiny\nPikachu,true\nEevee,ture\n", encoding="utf-8")
+    try:
+        import_csv(Table(name="oops", schema=schema), typo)
+    except CSVError as err:
+        print(err)
+```
+
+Output:
+
+```
+[('Pikachu', True), ('Eevee', False)]
+Row 3: cannot convert 'ture' to BOOLEAN for column 'shiny'
+```
 
 ## Empty Fields and NULL
 
@@ -109,6 +158,9 @@ CSV readers skip -- so `export_table` raises a `CSVError` instead.
 - Round-trip (export → import) preserves all data.
 - Missing files raise a clear error.
 - Wrong types raise a clear error with the row number.
+- BOOLEAN cells accept `true`/`false`, `1`/`0` and `yes`/`no` in any
+  capitals; anything else (like `ture`) raises a clear error naming the
+  row and column.
 - NULL is exported as a bare empty field and `""` as a quoted one, and
   both come back exactly -- even several NULLs in a UNIQUE TEXT column.
 

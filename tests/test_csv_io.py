@@ -154,3 +154,63 @@ class TestRoundTrip:
         for orig, rest in zip(orig_records, rest_records, strict=True):
             assert orig["name"] == rest["name"]
             assert orig["power"] == rest["power"]
+
+
+def _bool_table() -> Table:
+    """Create an empty table with one BOOLEAN column called ``ok``."""
+    schema = Schema(columns=[Column(name="ok", data_type=DataType.BOOLEAN)])
+    return Table(name="flags", schema=schema)
+
+
+class TestImportBoolean:
+    """Verify BOOLEAN cells accept clear spellings and reject everything else."""
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ("true", True),
+            ("TRUE", True),
+            ("True", True),
+            ("1", True),
+            ("yes", True),
+            ("Yes", True),
+            ("false", False),
+            ("FALSE", False),
+            ("False", False),
+            ("0", False),
+            ("no", False),
+            ("NO", False),
+        ],
+    )
+    def test_known_spellings(self, tmp_path: Path, raw: str, expected: bool) -> None:
+        """Each true and false spelling should import as that boolean."""
+        csv_file = tmp_path / "flags.csv"
+        csv_file.write_text(f"ok\n{raw}\n", encoding="utf-8")
+        table = _bool_table()
+
+        import_csv(table, csv_file)
+
+        assert table.select()[0]["ok"] is expected
+
+    @pytest.mark.parametrize("raw", ["ture", "maybe", "2", "y", "off"])
+    def test_unknown_spelling_raises(self, tmp_path: Path, raw: str) -> None:
+        """A typo should raise CSVError naming the row and column, not become False."""
+        csv_file = tmp_path / "flags.csv"
+        csv_file.write_text(f"ok\ntrue\n{raw}\n", encoding="utf-8")
+        table = _bool_table()
+
+        with pytest.raises(CSVError, match=r"Row 3: cannot convert .* column 'ok'"):
+            import_csv(table, csv_file)
+
+    def test_round_trip_booleans(self, tmp_path: Path) -> None:
+        """Exported booleans should import back unchanged."""
+        original = _bool_table()
+        original.insert({"ok": True})
+        original.insert({"ok": False})
+        csv_file = tmp_path / "flags.csv"
+        export_table(original, csv_file)
+
+        restored = _bool_table()
+        import_csv(restored, csv_file)
+
+        assert [r["ok"] for r in restored.select()] == [True, False]
