@@ -74,7 +74,11 @@ Or get the whole series at once with `pip install fromscratch-pystack`. To read 
 
 ## Let's Start!
 
-Head to [Records](concepts/records.md) to build our first piece.
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a tiny table with a
+WHERE filter and an index, in about 75 lines of plain Python.
+
+Or head to [Records](concepts/records.md) to build our first piece.
 
 ## Learning Path: Durable Databases
 
