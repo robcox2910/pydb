@@ -1,3 +1,8 @@
+---
+title: "Torn writes: spotting a half-written journal line"
+description: "How length and CRC-32 checksums spot a journal line that was only half written when the power went out, and how repair works."
+---
+
 # Torn Writes
 
 ## A Half-Written Diary Line
@@ -131,7 +136,7 @@ you see either the old file or the new one -- never a torn mix.
 - `repair=True` keeps the commits before the damage and logs a warning.
 - Atomic writes never leave a half-written snapshot or checkpoint file.
 
-## Next Up
+## What's Next
 
 Head to [Locks and Threads](locks-and-threads.md) to see how several
 writers share one database.

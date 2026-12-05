@@ -1,3 +1,8 @@
+---
+title: "SQL JOINs explained with Python"
+description: "How INNER and LEFT JOIN combine rows from two tables that share a value, explained by stapling two binders together."
+---
+
 # JOINs
 
 ## Stapling Two Binders Together
@@ -91,7 +96,7 @@ whose name you're talking about.
 - Missing table in JOIN raises an error.
 - Rows with a NULL join key never match, not even each other.
 
-## Next Up
+## What's Next
 
 Now that we can combine tables, we need a way to *summarise* them.
 Head to [Aggregations](aggregations.md) to learn about COUNT, SUM,

@@ -87,6 +87,7 @@ line.
 pass. It also counts how many rows it looked at, which will matter in a
 moment. Add this method to `Table`:
 
+<!-- fmt:off -->
 ```python
     def select(self, where=None):
         """Return every row that passes the WHERE test, checking them one by one."""
@@ -98,6 +99,7 @@ moment. Add this method to `Table`:
                 results.append(row)
         return results
 ```
+<!-- fmt:on -->
 
 Try it on the three cards:
 
@@ -144,6 +146,7 @@ cards are Water cards), so each entry is a list of IDs.
 After that, the loop you already wrote at the end of `insert` adds each new
 row to every index, so the index never falls out of date. Add this method:
 
+<!-- fmt:off -->
 ```python
     def create_index(self, column):
         """Build an index on one column: a dict from each value to its row IDs."""
@@ -152,6 +155,7 @@ row to every index, so the index never falls out of date. Add this method:
             index.setdefault(row[column], []).append(row_id)
         self.indexes[column] = index
 ```
+<!-- fmt:on -->
 
 Build one on the type column and peek inside:
 
@@ -181,6 +185,7 @@ Real databases have a command called `EXPLAIN` that tells you which of
 these routes a query will take before it runs. PyDB has one too, and
 yours can do a small version of it. Add both methods:
 
+<!-- fmt:off -->
 ```python
     def explain(self, column):
         """Say how find would look for a value in this column."""
@@ -196,6 +201,7 @@ yours can do a small version of it. Add both methods:
         self.checked = len(row_ids)
         return [self.rows[row_id] for row_id in row_ids]
 ```
+<!-- fmt:on -->
 
 Try it on the type index from step 3, and on power, which has no index:
 

@@ -40,3 +40,8 @@ src/pydb/_version.py
 # MkDocs
 site/
 .superpowers/
+
+# Folders the doc examples and the REPL create when run from the repo
+my_game_db/
+my_database/
+pydb_data/

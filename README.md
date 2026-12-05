@@ -1,6 +1,8 @@
 # PyDB
 
-An educational database engine built from scratch in Python.
+Build your own SQL database in Python: tables, joins, B-tree indexes, a query planner and transactions.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 PyDB is a fully functional relational database that stores data in tables,
 supports SQL queries, and manages transactions -- all written from the ground up

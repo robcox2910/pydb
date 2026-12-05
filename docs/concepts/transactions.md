@@ -91,7 +91,7 @@ Our transaction uses a simple but effective strategy:
 This is called **undo logging** -- we keep enough information to undo
 everything if we need to.
 
-### Write down how to undo each scribble
+### Write Down How to Undo Each Scribble
 
 Imagine you borrow your friend's giant notebook to add a few doodles. You
 *could* photocopy all 500 pages first, just in case you mess up -- but that
@@ -147,7 +147,7 @@ transaction is open (see [Locks and Threads](locks-and-threads.md)).
 - You can't commit or rollback twice.
 - Operations after commit or rollback raise an error.
 
-## Next Up
+## What's Next
 
 Try it out in the [REPL](repl.md) -- type SQL and see results in
 real time.

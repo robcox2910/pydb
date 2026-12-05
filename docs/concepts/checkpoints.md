@@ -1,3 +1,8 @@
+---
+title: "Checkpoints: keeping the journal short"
+description: "How a checkpoint saves the tables and starts a fresh, empty journal, so recovery stays quick."
+---
+
 # Checkpoints
 
 ## Tidying the Diary Into the Photo Album
@@ -111,7 +116,7 @@ What if the power goes out in between? Every moment is safe:
 - A real crash after *each* step recovers exactly, with nothing doubled.
 - A missing snapshot, a bad card or a gap in the journal is a `RecoveryError`.
 
-## Next Up
+## What's Next
 
 Head to [Torn Writes](torn-writes.md) to see how PyDB spots a half-written
 diary line.

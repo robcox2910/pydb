@@ -1,3 +1,8 @@
+---
+title: "NULL in SQL: the empty box with a question mark"
+description: "What NULL means in a database, how it differs from zero and empty text, and how it changes comparisons, constraints and aggregates."
+---
+
 # NULL: The Empty Box with a Question Mark
 
 ## Not Zero, Not Blank -- Unknown
@@ -212,7 +217,7 @@ so a UNIQUE column may hold as many NULLs as you like.
   and on views and JOINs; ORDER BY placement; aggregates over all-NULL
   columns; GROUP BY with a NULL group.
 
-## Next Up
+## What's Next
 
 Now that a column can say "I don't know", see how it changes the rules
 in [Constraints](constraints.md) and [Aggregations](aggregations.md).

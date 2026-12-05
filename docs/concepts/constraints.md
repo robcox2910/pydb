@@ -1,3 +1,8 @@
+---
+title: "Database constraints: PRIMARY KEY, NOT NULL and UNIQUE"
+description: "How constraints like PRIMARY KEY, NOT NULL and UNIQUE stop bad data getting into a table, with working Python code."
+---
+
 # Constraints
 
 ## The Rules of the Collection
@@ -122,7 +127,7 @@ known to be the same.
 - The register stays right after updates, deletes, rollback, load and
   crash recovery -- and an insert reads only a handful of rows, not all.
 
-## Next Up
+## What's Next
 
 Now that our data has rules, we can ask more powerful questions.
 Head to [Subqueries](subqueries.md) to learn about questions inside

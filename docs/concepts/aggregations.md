@@ -1,3 +1,8 @@
+---
+title: "SQL aggregations: COUNT, SUM, AVG and GROUP BY"
+description: "How aggregate functions and GROUP BY summarise many rows into a few, explained by sorting cards into piles."
+---
+
 # Aggregations
 
 ## Sorting Cards into Piles
@@ -119,7 +124,7 @@ result row.
 - NULLs are skipped, and an aggregate over no known values is NULL
   (`COUNT` is 0).
 
-## Next Up
+## What's Next
 
 We now have a powerful query language! Next, head to the
 [Query Planner](query-planner.md) to learn how the database decides

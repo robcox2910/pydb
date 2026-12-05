@@ -80,7 +80,7 @@ taking a checkpoint rather than by `clear()`.
 - COMMIT is forced to disk with `fsync`.
 - `clear()` empties the log after recovery.
 
-## Next Up
+## What's Next
 
 Head to [MVCC](mvcc.md) to learn how databases handle multiple
 users at the same time.

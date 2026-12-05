@@ -1,3 +1,8 @@
+---
+title: "How a database query engine works"
+description: "How a query engine runs SELECT with WHERE, ORDER BY and LIMIT against a table, explained as asking a librarian."
+---
+
 # Query Engine
 
 ## Asking the Librarian
@@ -143,7 +148,7 @@ there, you just choose which parts to show.
 - Querying a non-existent table raises an error.
 - Using an unknown column in WHERE raises an error.
 
-## Next Up
+## What's Next
 
 Writing queries as Python objects works, but wouldn't it be nicer to
 just type `SELECT name, power FROM cards WHERE power > 50`? That's what

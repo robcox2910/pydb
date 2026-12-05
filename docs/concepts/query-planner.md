@@ -83,7 +83,7 @@ faster**.
 - Queries with an available index use it (same results, faster path).
 - Indexes are maintained on INSERT, UPDATE, and DELETE.
 
-## Next Up
+## What's Next
 
 Head to [Constraints](constraints.md) to learn about PRIMARY KEY,
 NOT NULL, and UNIQUE -- rules that keep your data honest.

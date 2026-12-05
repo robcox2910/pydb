@@ -1,3 +1,8 @@
+---
+title: "The database: a catalog of tables"
+description: "How a database keeps a catalog of many tables in one folder, and saves and loads them together, explained with a collection room."
+---
+
 # Database
 
 ## The Collection Room
@@ -88,7 +93,7 @@ walking into the collection room and reading the labels on each binder.
 - Saving and loading round-trips all tables correctly.
 - The table list shows all current table names.
 
-## Next Up
+## What's Next
 
 We now have a fully persistent database! The next big frontier is making it
 *fast*. Head to [Indexes](indexes.md) to learn about B-trees.

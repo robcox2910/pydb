@@ -1,3 +1,8 @@
+---
+title: "A database storage engine: saving tables to disk"
+description: "How a storage engine saves each table to a file and loads it back, safely, explained with a notebook on a shelf."
+---
+
 # Storage Engine
 
 ## The Notebook on the Shelf
@@ -23,9 +28,9 @@ Memory (fast, temporary)          Disk (slower, permanent)
 
 The storage engine has two jobs:
 
-1. **Save** -- take a table from memory, serialize it to JSON, and write it
+1. **Save** -- take a table from memory, serialise it to JSON, and write it
    to a file.
-2. **Load** -- read a JSON file from disk, deserialize it, and reconstruct the
+2. **Load** -- read a JSON file from disk, deserialise it, and reconstruct the
    table in memory.
 
 Each table gets its own file inside a **data directory**. If your database has
@@ -65,7 +70,7 @@ data is untouched. The code lives in `atomic.py`.
 - Loading a corrupted file raises a clear error.
 - Deleting a table removes its file.
 
-## Next Up
+## What's Next
 
 One table is great, but a real database manages *many* tables. Head to
 [Database](database.md) to see how we tie everything together.

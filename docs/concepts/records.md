@@ -1,3 +1,8 @@
+---
+title: "Records: one row in a database table"
+description: "What a record (a row) is in a relational database, with its own ID and values, explained with a trading card and working Python code."
+---
+
 # Records
 
 ## The Trading Card
@@ -56,7 +61,7 @@ Following our TDD workflow, we wrote tests *first*:
 Only after those tests were written (and failing!) did we write the `Record`
 class to make them pass.
 
-## Next Up
+## What's Next
 
 A single card is nice, but a *collection* is where things get interesting.
 Head to [Schema](schema.md) to learn how we define the template that every

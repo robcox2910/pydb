@@ -1,3 +1,8 @@
+---
+title: "Schema and data types: a table's template"
+description: "How a schema lists a table's columns and their data types, and checks every row against them, explained with a card template."
+---
+
 # Schema
 
 ## The Card Template
@@ -37,6 +42,7 @@ columns, others might have five, and you'd never be sure what you're looking at.
 ## Schemas in PyDB
 
 ```python
+from pydb.errors import SchemaError
 from pydb.schema import Schema, Column
 from pydb.types import DataType
 
@@ -47,8 +53,17 @@ schema = Schema(columns=[
 ])
 
 # Check if a set of values is valid
-schema.validate({"name": "Pikachu", "type": "Electric", "power": 55})  # ✓ OK
-schema.validate({"name": "Pikachu", "type": "Electric", "power": "banana"})  # ✗ SchemaError!
+schema.validate({"name": "Pikachu", "type": "Electric", "power": 55})  # OK, no error
+try:
+    schema.validate({"name": "Pikachu", "type": "Electric", "power": "banana"})
+except SchemaError as err:
+    print(err)
+```
+
+Output:
+
+```
+Column 'power' expects INTEGER, got str
 ```
 
 ## Data Types
@@ -77,12 +92,22 @@ insert a row, a nullable column you leave out is filled with NULL; a
 required one you leave out is an error. See [NULL](null.md).
 
 ```python
+# Carrying on from above
 schema = Schema(columns=[
     Column(name="name", data_type=DataType.TEXT, not_null=True),
     Column(name="power", data_type=DataType.INTEGER),
 ])
-schema.validate({"name": "Pikachu", "power": None})   # ✓ OK -- power is unknown
-schema.validate({"name": None, "power": 55})          # ✗ 'name' cannot be NULL
+schema.validate({"name": "Pikachu", "power": None})  # OK: power is unknown
+try:
+    schema.validate({"name": None, "power": 55})
+except SchemaError as err:
+    print(err)
+```
+
+Output:
+
+```
+Column 'name' cannot be NULL
 ```
 
 ## What We Test
@@ -94,7 +119,7 @@ schema.validate({"name": None, "power": 55})          # ✗ 'name' cannot be NUL
 - NULL passes for a nullable column of any type and fails for a NOT NULL one.
 - Validation fails when an unknown column is provided.
 
-## Next Up
+## What's Next
 
 Now that we have a template (schema) and a card (record), let's build the
 **binder** that holds them all together. Head to [Tables](tables.md).
