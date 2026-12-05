@@ -42,10 +42,10 @@ def _make_schema() -> Schema:
 
 
 class TestSerializeSchema:
-    """Verify schema serialization to dict."""
+    """Verify schema serialisation to dict."""
 
     def test_schema_to_dict(self) -> None:
-        """A serialized schema should contain column names and types."""
+        """A serialised schema should contain column names and types."""
         schema = _make_schema()
         result = serialize_schema(schema)
         assert len(result["columns"]) == 2  # noqa: PLR2004
@@ -54,10 +54,10 @@ class TestSerializeSchema:
 
 
 class TestDeserializeSchema:
-    """Verify schema deserialization from dict."""
+    """Verify schema deserialisation from dict."""
 
     def test_round_trip(self) -> None:
-        """A schema should survive serialize → deserialize unchanged."""
+        """A schema should survive serialise → deserialise unchanged."""
         schema = _make_schema()
         data = serialize_schema(schema)
         restored = deserialize_schema(data)
@@ -75,10 +75,10 @@ class TestDeserializeSchema:
 
 
 class TestSerializeRecord:
-    """Verify record serialization to dict."""
+    """Verify record serialisation to dict."""
 
     def test_record_to_dict(self) -> None:
-        """A serialized record should have record_id and data."""
+        """A serialised record should have record_id and data."""
         record = Record(record_id=RECORD_ID_1, data={"name": "Pikachu", "power": POWER_55})
         result = serialize_record(record)
         assert result["record_id"] == RECORD_ID_1
@@ -86,10 +86,10 @@ class TestSerializeRecord:
 
 
 class TestDeserializeRecord:
-    """Verify record deserialization from dict."""
+    """Verify record deserialisation from dict."""
 
     def test_round_trip(self) -> None:
-        """A record should survive serialize → deserialize unchanged."""
+        """A record should survive serialise → deserialise unchanged."""
         schema = _make_schema()
         original = Record(record_id=RECORD_ID_1, data={"name": "Pikachu", "power": POWER_55})
         data = serialize_record(original)
@@ -121,7 +121,7 @@ class TestDeserializeRecord:
 
 
 class TestSerializeTableData:
-    """Verify full table serialization to JSON string."""
+    """Verify full table serialisation to JSON string."""
 
     def test_produces_valid_json(self) -> None:
         """The result should be a valid JSON string."""
@@ -135,10 +135,10 @@ class TestSerializeTableData:
 
 
 class TestDeserializeTableData:
-    """Verify full table deserialization from JSON string."""
+    """Verify full table deserialisation from JSON string."""
 
     def test_round_trip(self) -> None:
-        """A full table should survive serialize → deserialize."""
+        """A full table should survive serialise → deserialise."""
         schema = _make_schema()
         records = [
             Record(record_id=RECORD_ID_1, data={"name": "Pikachu", "power": POWER_55}),
@@ -216,7 +216,7 @@ class TestDeserializeTableData:
 
 
 class TestDataTypeRoundTrips:
-    """Verify that all data types survive serialization."""
+    """Verify that all data types survive serialisation."""
 
     def test_float_round_trip(self) -> None:
         """Float values should round-trip correctly."""

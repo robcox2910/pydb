@@ -1,4 +1,4 @@
-"""Serialize and deserialize tables to and from JSON.
+"""Serialise and deserialise tables to and from JSON.
 
 Think of the serializer as a translator. Your trading cards exist as Python
 objects in memory, but to save them to a file you need to write them down in
@@ -20,7 +20,7 @@ from pydb.types import DataType, from_iso, to_iso
 
 
 class SerializationError(PyDBError):
-    """Raise when data cannot be serialized or deserialized."""
+    """Raise when data cannot be serialised or deserialised."""
 
 
 # What Python raises when a file has the right labels but the wrong things
@@ -88,7 +88,7 @@ def serialize_schema(schema: Schema) -> dict[str, Any]:
     """Convert a schema to a JSON-friendly dictionary.
 
     Args:
-        schema: The schema to serialize.
+        schema: The schema to serialise.
 
     Returns:
         A dictionary with a "columns" key containing column definitions.
@@ -160,7 +160,7 @@ def serialize_record(record: Record) -> dict[str, Any]:
     """Convert a record to a JSON-friendly dictionary.
 
     Args:
-        record: The record to serialize.
+        record: The record to serialise.
 
     Returns:
         A dictionary with "record_id" and "data" keys.
@@ -254,7 +254,7 @@ def serialize_table_data(
     *,
     indexes: Sequence[tuple[str, str]] = (),
 ) -> str:
-    """Serialize a table's complete state to a JSON string.
+    """Serialise a table's complete state to a JSON string.
 
     Args:
         name: The table name.
@@ -305,7 +305,7 @@ def _deserialize_indexes(raw: Any) -> list[tuple[str, str]]:
 def deserialize_table_data(
     json_str: str,
 ) -> tuple[str, Schema, list[Record], int]:
-    """Deserialize a JSON string back into table components.
+    """Deserialise a JSON string back into table components.
 
     Args:
         json_str: A JSON string produced by ``serialize_table_data``.
@@ -322,7 +322,7 @@ def deserialize_table_data(
 
 
 def deserialize_table(json_str: str) -> StoredTable:
-    """Deserialize a JSON string into a ``StoredTable``, index list included.
+    """Deserialise a JSON string into a ``StoredTable``, index list included.
 
     Files written before index definitions were saved have no
     ``"indexes"`` key; they load with no indexes.

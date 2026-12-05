@@ -30,7 +30,7 @@ def _make_schema() -> Schema:
 
 
 class TestDatabaseCreation:
-    """Verify database initialization."""
+    """Verify database initialisation."""
 
     def test_creates_data_directory(self, tmp_path: Path) -> None:
         """Opening a database should create the data directory."""

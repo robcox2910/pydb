@@ -46,7 +46,7 @@ def _make_records() -> list[Record]:
 
 
 class TestStorageEngineCreation:
-    """Verify storage engine initialization."""
+    """Verify storage engine initialisation."""
 
     def test_creates_data_directory(self, tmp_path: Path) -> None:
         """The storage engine should create the data directory if needed."""
