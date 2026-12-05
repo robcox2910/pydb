@@ -17,7 +17,7 @@ these docs describe, is the grown-up version of what you're about to write.
 
 Make a new file called `tiny_db.py` and build it up as you go.
 
-## Step 1: A table is a binder of rows
+## Step 1: A Table Is a Binder of Rows
 
 A table holds rows, and every row has the same columns. Our cards each
 have a name, a type and a power. In Python a row can simply be a
@@ -75,7 +75,7 @@ print(cards.rows[2])
 Each insert hands back the new row's ID, and you can fetch a row by its ID
 straight from the dictionary.
 
-## Step 2: Ask a question with WHERE
+## Step 2: Ask a Question With WHERE
 
 In SQL you'd write `SELECT * FROM cards WHERE power > 60` to get the
 strong cards. The WHERE part is a test that each row either passes or
@@ -116,7 +116,7 @@ Only Raichu has power over 60, and `select` had to look at all 3 rows to
 be sure. Leave out `where` and you get every row back, like
 `SELECT * FROM cards`.
 
-## Step 3: Build an index
+## Step 3: Build an Index
 
 Checking every row is fine for 3 cards. Now give the binder a thousand
 Magikarp and look for Raichu again:
@@ -173,7 +173,7 @@ print(len(cards.indexes["type"]["Water"]))
 The Electric cards are rows 1 and 2, and all thousand Magikarp are filed
 under Water.
 
-## Step 4: Use the index, and explain the plan
+## Step 4: Use the Index, and Explain the Plan
 
 Now a `find` method that looks for rows where a column equals a value. If
 there's an index on that column, it looks the value up in the index and
@@ -219,7 +219,7 @@ Full table scan on cards
 
 Both Electric cards, and only 2 rows checked out of 1003.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom that fills the
 binder, runs a WHERE query, then looks for Charmander before and after
@@ -325,7 +325,7 @@ the index read 1. Mew was added after the index was built and was still
 found in one step, because `insert` filed it in the index on the way in.
 And looking for Mewtwo, who isn't in the binder, checked no rows at all.
 
-## Make it better
+## Make It Better
 
 Your table works, but it has some gaps. It forgets everything when the
 program ends, it only speeds up `=` searches, and you have to write Python

@@ -112,7 +112,7 @@ class TestSerializer:
         assert stored.next_id == NEXT_ID
 
     def test_bad_index_entry_is_rejected(self) -> None:
-        """A malformed index entry is a serialization error."""
+        """A malformed index entry is a serialisation error."""
         text = serialize_table_data("cards", _schema(), [], NEXT_ID)
         payload = json.loads(text)
         payload["indexes"] = [{"name": "idx_p"}]
@@ -120,7 +120,7 @@ class TestSerializer:
             deserialize_table(json.dumps(payload))
 
     def test_non_object_index_entry_is_rejected(self) -> None:
-        """An index entry that isn't an object is a serialization error."""
+        """An index entry that isn't an object is a serialisation error."""
         text = serialize_table_data("cards", _schema(), [], NEXT_ID)
         payload = json.loads(text)
         payload["indexes"] = ["idx_p"]

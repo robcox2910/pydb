@@ -7,7 +7,7 @@ description: "How a view saves a SELECT under a name so you can query it like a 
 
 ## A Label on the Binder
 
-Instead of physically reorganizing your cards, you stick a label on the
+Instead of physically reorganising your cards, you stick a label on the
 binder: "strong cards = everything with power > 50." Every time you
 open to that label, it automatically shows you the matching cards.
 

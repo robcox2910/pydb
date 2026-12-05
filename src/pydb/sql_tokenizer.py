@@ -109,7 +109,7 @@ def tokenize(sql: str) -> list[Token]:
     """Break a SQL string into a list of tokens.
 
     Args:
-        sql: The SQL text to tokenize.
+        sql: The SQL text to tokenise.
 
     Returns:
         A list of tokens ending with an EOF token.

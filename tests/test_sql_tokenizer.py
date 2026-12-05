@@ -39,7 +39,7 @@ class TestKeywords:
 
 
 class TestIdentifiers:
-    """Verify identifier tokenization."""
+    """Verify identifier tokenisation."""
 
     def test_simple_identifier(self) -> None:
         """A simple word should be an identifier."""
@@ -58,7 +58,7 @@ class TestIdentifiers:
 
 
 class TestNumbers:
-    """Verify number tokenization."""
+    """Verify number tokenisation."""
 
     def test_integer(self) -> None:
         """Whole numbers should be INTEGER tokens."""
@@ -77,7 +77,7 @@ class TestNumbers:
 
 
 class TestStrings:
-    """Verify string literal tokenization."""
+    """Verify string literal tokenisation."""
 
     def test_single_quoted_string(self) -> None:
         """Single-quoted text should be a STRING token."""
@@ -111,7 +111,7 @@ class TestStrings:
 
 
 class TestOperators:
-    """Verify operator tokenization."""
+    """Verify operator tokenisation."""
 
     def test_equals(self) -> None:
         """= should be an operator."""
@@ -169,7 +169,7 @@ class TestSpecialTokens:
 
 
 class TestFullStatements:
-    """Verify tokenization of complete SQL statements."""
+    """Verify tokenisation of complete SQL statements."""
 
     def test_select_star(self) -> None:
         """SELECT * FROM cards should produce 4 tokens + EOF."""
@@ -182,7 +182,7 @@ class TestFullStatements:
         assert tokens[4].token_type == TokenType.EOF
 
     def test_select_with_where(self) -> None:
-        """A WHERE clause should tokenize correctly."""
+        """A WHERE clause should tokenise correctly."""
         tokens = tokenize("SELECT * FROM cards WHERE power > 50")
         types = [t.token_type for t in tokens[:-1]]
         assert types == [
@@ -219,7 +219,7 @@ class TestErrors:
 
 
 class TestBooleans:
-    """Verify boolean keyword tokenization."""
+    """Verify boolean keyword tokenisation."""
 
     def test_true(self) -> None:
         """TRUE should be a keyword."""
