@@ -18,6 +18,10 @@ in a TEXT column and NULL in any other column (an empty number is no
 number). Unquoted values from a hand-written file still work. An empty
 field in a NOT NULL column that is not TEXT is an error, and so is a bare
 empty field in a NOT NULL TEXT column.
+
+A BOOLEAN cell must be one of ``true``/``false``, ``1``/``0`` or
+``yes``/``no`` (any mix of capitals). Anything else, like the typo
+``ture``, is an error naming the row and column.
 """
 
 import csv
@@ -33,6 +37,13 @@ from pydb.types import DataType, from_iso, to_iso
 
 class CSVError(PyDBError):
     """Raise when a CSV operation fails."""
+
+
+TRUE_SPELLINGS = frozenset({"true", "1", "yes"})
+"""BOOLEAN cell spellings that mean True (checked without caring about case)."""
+
+FALSE_SPELLINGS = frozenset({"false", "0", "no"})
+"""BOOLEAN cell spellings that mean False (checked without caring about case)."""
 
 
 def export_table(table: Table, file_path: str | Path) -> int:
@@ -118,6 +129,21 @@ def import_csv(table: Table, file_path: str | Path) -> int:
     return count
 
 
+def _parse_bool(raw: str) -> bool:
+    """Return the boolean a CSV cell spells, or raise ValueError for anything else.
+
+    A typo like ``ture`` must not quietly become False, so only the
+    spellings in ``TRUE_SPELLINGS`` and ``FALSE_SPELLINGS`` are accepted.
+    """
+    word = raw.strip().lower()
+    if word in TRUE_SPELLINGS:
+        return True
+    if word in FALSE_SPELLINGS:
+        return False
+    msg = f"not a boolean: {raw!r}"
+    raise ValueError(msg)
+
+
 def _coerce_value(raw: str | None, data_type: DataType, col_name: str, row_num: int) -> Value:
     """Convert a CSV string value to the correct Python type.
 
@@ -146,7 +172,7 @@ def _coerce_value(raw: str | None, data_type: DataType, col_name: str, row_num: 
             case DataType.FLOAT:
                 return float(raw)
             case DataType.BOOLEAN:
-                return raw.lower() in ("true", "1", "yes")
+                return _parse_bool(raw)
             case DataType.DATE | DataType.TIMESTAMP:
                 return cast(Value, from_iso(raw, data_type))
     except (ValueError, TypeError, SchemaError) as exc:
