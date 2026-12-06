@@ -35,6 +35,10 @@ That room is the **database**. It:
 └───────────────────────────────────────────┘
 ```
 
+In words: the database `my_game_db` holds three tables, `players`, `scores` and
+`items`. All three sit on the storage engine, and the storage engine keeps them
+on the disk.
+
 ## Using the Database
 
 ```python
