@@ -11,16 +11,21 @@ You have two card binders. One lists **trainers** (their name and town).
 The other lists **Pokémon** (their name, type, and which trainer owns
 them).
 
-```
-TRAINERS                    POKEMON
-┌───────┬──────────┐        ┌────────────┬──────────┬─────────┐
-│ name  │ town     │        │ name       │ type     │ trainer │
-├───────┼──────────┤        ├────────────┼──────────┼─────────┤
-│ Ash   │ Pallet   │        │ Pikachu    │ Electric │ Ash     │
-│ Misty │ Cerulean │        │ Starmie    │ Water    │ Misty   │
-│ Brock │ Pewter   │        │ Charmander │ Fire     │ Ash     │
-└───────┴──────────┘        └────────────┴──────────┴─────────┘
-```
+The **trainers** binder:
+
+| name  | town     |
+|-------|----------|
+| Ash   | Pallet   |
+| Misty | Cerulean |
+| Brock | Pewter   |
+
+The **Pokémon** binder:
+
+| name       | type     | trainer |
+|------------|----------|---------|
+| Pikachu    | Electric | Ash     |
+| Starmie    | Water    | Misty   |
+| Charmander | Fire     | Ash     |
 
 Now someone asks: "Show me each Pokémon with its trainer's town."
 
